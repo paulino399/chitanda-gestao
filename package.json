@@ -1,0 +1,1 @@
+{"name":"chitanda-gestao","private":true,"version":"0.3.1","type":"module","scripts":{"dev":"npx --yes live-server@1.2.2 --host=127.0.0.1 --port=5500","check":"node scripts/check.mjs"}}
