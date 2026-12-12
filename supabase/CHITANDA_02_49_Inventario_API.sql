@@ -1,0 +1,4 @@
+-- Executar como administrador SQL. Não expõe dados pessoais nem chaves.
+SELECT p.proname AS rpc,pg_get_function_arguments(p.oid) AS arguments,pg_get_function_result(p.oid) AS result_type,p.prosecdef AS security_definer,has_function_privilege('anon',p.oid,'EXECUTE') AS anonymous_execute FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND has_function_privilege('authenticated',p.oid,'EXECUTE') ORDER BY 1,2;
+SELECT c.table_name,c.ordinal_position,c.column_name,c.data_type,c.is_nullable FROM information_schema.columns c JOIN information_schema.views v ON v.table_schema=c.table_schema AND v.table_name=c.table_name WHERE c.table_schema='public' AND c.table_name LIKE 'v_%' ORDER BY c.table_name,c.ordinal_position;
+SELECT tablename,policyname,roles,cmd,qual,with_check FROM pg_policies WHERE schemaname='public' ORDER BY tablename,policyname;
