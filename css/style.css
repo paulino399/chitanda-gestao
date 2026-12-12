@@ -1,1 +1,341 @@
-:root{--navy:#0d2038;--gold:#e4b83d;--green:#256246;--paper:#f6f7f5;--ink:#172a3a}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Arial,sans-serif;background:var(--paper);color:var(--ink)}[hidden]{display:none!important}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #d5a522;outline-offset:3px}.welcome{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--navy);color:white}.welcome-photo{background:linear-gradient(0deg,#0d203850,transparent),url('../assets/campo.webp') center/cover}.welcome-content{align-self:center;padding:clamp(24px,6vw,90px)}.brand-logo{width:125px;border-radius:50%}.eyebrow,.nav-label{font-size:11px;letter-spacing:1.6px;color:var(--gold)}h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:14px 0}.notice{padding:14px;border:1px solid #ffffff35;border-radius:8px;margin:26px 0;color:#d9e1eb}.primary{background:var(--gold);color:var(--navy);border:0;border-radius:8px;padding:13px 20px;font-weight:700}.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}aside{background:var(--navy);color:white;padding:20px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:12px;margin-bottom:30px}.brand img{width:50px;border-radius:50%}.brand small{display:block;color:#aab8ca;font-size:12px}nav{display:grid;gap:4px}nav button,.exit{border:0;background:transparent;color:#d8e0ec;text-align:left;padding:9px 12px;border-radius:7px;width:100%}nav button:hover,nav button.active{background:#29425e;color:white}nav button.active{box-shadow:inset 3px 0 var(--gold)}.exit{margin-top:20px;border:1px solid #ffffff30}.workspace{min-width:0}header{display:flex;align-items:center;gap:16px;background:white;border-bottom:1px solid #e1e6e5;padding:18px 30px}.demo{margin-left:auto;font-size:11px;color:#62501b;background:#f8efd2;padding:5px 9px;border-radius:4px}#menu{display:none}#content{padding:30px;max-width:1450px;margin:auto}#content h1{font-size:30px}.muted{color:#647583}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}.panel,.metric{background:white;border:1px solid #e0e6e3;border-radius:12px;padding:20px}.metric strong{display:block;font-size:clamp(18px,2vw,26px);margin-top:10px;color:var(--navy)}.metric small{color:#657783}.split{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.bar{height:9px;background:#edf0ef;border-radius:9px;overflow:hidden;margin:5px 0 15px}.bar span{display:block;height:100%;background:var(--green)}.line{display:flex;justify-content:space-between;gap:12px;font-size:13px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{padding:16px 8px;border:1px solid #dce4df;border-radius:8px;background:#f8faf8;color:var(--green);font-weight:600}.panel h2{font-size:18px;margin:0 0 18px}.banner{background:#e8f0e9;border-left:4px solid var(--green);padding:14px;margin:20px 0}footer{padding:20px 30px;color:#647583;font-size:12px}@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}@media(max-width:650px){.welcome{grid-template-columns:1fr}.welcome-photo{min-height:25vh}.app{display:block}aside{display:none;position:fixed;z-index:10;top:0;left:0;width:250px;box-shadow:0 0 0 100vmax #0005}aside.open{display:block}#menu{display:block;border:0;background:none;font-size:22px}header{padding:12px}#content{padding:16px}.cards{gap:9px}.metric,.panel{padding:14px}.demo{font-size:9px}}
+:root {
+    --navy: #0d2038;
+    --gold: #e4b83d;
+    --green: #256246;
+    --paper: #f6f7f5;
+    --ink: #172a3a
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font: 15px/1.5 system-ui, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink)
+}
+
+[hidden] {
+    display: none !important
+}
+
+button {
+    font: inherit;
+    cursor: pointer
+}
+
+button:focus-visible {
+    outline: 3px solid #d5a522;
+    outline-offset: 3px
+}
+
+.welcome {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--navy);
+    color: white
+}
+
+.welcome-photo {
+    background: linear-gradient(0deg, #0d203850, transparent), url('../assets/campo.webp') center/cover
+}
+
+.welcome-content {
+    align-self: center;
+    padding: clamp(24px, 6vw, 90px)
+}
+
+.brand-logo {
+    width: 125px;
+    border-radius: 50%
+}
+
+.eyebrow,
+.nav-label {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    color: var(--gold)
+}
+
+h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1;
+    margin: 14px 0
+}
+
+.notice {
+    padding: 14px;
+    border: 1px solid #ffffff35;
+    border-radius: 8px;
+    margin: 26px 0;
+    color: #d9e1eb
+}
+
+.primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: 0;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-weight: 700
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    min-height: 100vh
+}
+
+aside {
+    background: var(--navy);
+    color: white;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: auto
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px
+}
+
+.brand img {
+    width: 50px;
+    border-radius: 50%
+}
+
+.brand small {
+    display: block;
+    color: #aab8ca;
+    font-size: 12px
+}
+
+nav {
+    display: grid;
+    gap: 4px
+}
+
+nav button,
+.exit {
+    border: 0;
+    background: transparent;
+    color: #d8e0ec;
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 7px;
+    width: 100%
+}
+
+nav button:hover,
+nav button.active {
+    background: #29425e;
+    color: white
+}
+
+nav button.active {
+    box-shadow: inset 3px 0 var(--gold)
+}
+
+.exit {
+    margin-top: 20px;
+    border: 1px solid #ffffff30
+}
+
+.workspace {
+    min-width: 0
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border-bottom: 1px solid #e1e6e5;
+    padding: 18px 30px
+}
+
+.demo {
+    margin-left: auto;
+    font-size: 11px;
+    color: #62501b;
+    background: #f8efd2;
+    padding: 5px 9px;
+    border-radius: 4px
+}
+
+#menu {
+    display: none
+}
+
+#content {
+    padding: 30px;
+    max-width: 1450px;
+    margin: auto
+}
+
+#content h1 {
+    font-size: 30px
+}
+
+.muted {
+    color: #647583
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0
+}
+
+.panel,
+.metric {
+    background: white;
+    border: 1px solid #e0e6e3;
+    border-radius: 12px;
+    padding: 20px
+}
+
+.metric strong {
+    display: block;
+    font-size: clamp(18px, 2vw, 26px);
+    margin-top: 10px;
+    color: var(--navy)
+}
+
+.metric small {
+    color: #657783
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px
+}
+
+.bar {
+    height: 9px;
+    background: #edf0ef;
+    border-radius: 9px;
+    overflow: hidden;
+    margin: 5px 0 15px
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: var(--green)
+}
+
+.line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px
+}
+
+.quick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px
+}
+
+.quick button {
+    padding: 16px 8px;
+    border: 1px solid #dce4df;
+    border-radius: 8px;
+    background: #f8faf8;
+    color: var(--green);
+    font-weight: 600
+}
+
+.panel h2 {
+    font-size: 18px;
+    margin: 0 0 18px
+}
+
+.banner {
+    background: #e8f0e9;
+    border-left: 4px solid var(--green);
+    padding: 14px;
+    margin: 20px 0
+}
+
+footer {
+    padding: 20px 30px;
+    color: #647583;
+    font-size: 12px
+}
+
+@media(max-width:950px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .split {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:650px) {
+    .welcome {
+        grid-template-columns: 1fr
+    }
+
+    .welcome-photo {
+        min-height: 25vh
+    }
+
+    .app {
+        display: block
+    }
+
+    aside {
+        display: none;
+        position: fixed;
+        z-index: 10;
+        top: 0;
+        left: 0;
+        width: 250px;
+        box-shadow: 0 0 0 100vmax #0005
+    }
+
+    aside.open {
+        display: block
+    }
+
+    #menu {
+        display: block;
+        border: 0;
+        background: none;
+        font-size: 22px
+    }
+
+    header {
+        padding: 12px
+    }
+
+    #content {
+        padding: 16px
+    }
+
+    .cards {
+        gap: 9px
+    }
+
+    .metric,
+    .panel {
+        padding: 14px
+    }
+
+    .demo {
+        font-size: 9px
+    }
+}
