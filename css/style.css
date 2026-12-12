@@ -339,3 +339,37 @@ footer {
         font-size: 9px
     }
 }
+
+/* Etapa 3.1: melhorias de acessibilidade e ecrãs estreitos. */
+#content .eyebrow {
+    color: #86651c
+}
+
+.metric {
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.line {
+    flex-wrap: wrap
+}
+
+.welcome-content {
+    min-width: 0
+}
+
+@media(max-width:360px) {
+
+    .cards,
+    .quick {
+        grid-template-columns: 1fr
+    }
+
+    header {
+        gap: 8px
+    }
+
+    .brand-logo {
+        width: 100px
+    }
+}
